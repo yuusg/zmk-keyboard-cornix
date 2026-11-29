@@ -7,7 +7,7 @@
  * Layer 2: NAV  - ナビゲーション（Win: LH1ホールド）
  * Layer 3: FN   - ファンクション（Mac: LH1ホールド）
  * Layer 4: SYM  - 記号・数字（LH0ホールド）
- * Layer 5: SYS  - システム・BT（RP2）
+ * Layer 5: SYS  - システム・BT（RP1・RP2 ホールド）
  * Layer 6: MOUSE- マウス操作（RH2 のダブルタップで起動／&to WIN・&to MAC で復帰）
  * Layer 7: SCW  - ショートカット Win（Ctrl 系。LH2 のダブルタップ＋ホールドで一時起動）
  * Layer 8: SCM  - ショートカット Mac（Cmd 系。LH2 のダブルタップ＋ホールドで一時起動）
@@ -118,13 +118,12 @@
             quick-tap-ms = <200>;
         };
 
-        // RH2: タップ=LANG1 / ホールド=Shift / ダブルタップ=MOUSE レイヤーへ切替
-        // （内側のホールドタップ &hm をネストして tap/hold を再現）
+        // RH2: タップ=LANG1(かな) / ダブルタップ=MOUSE レイヤーへ切替（長押しの役割はなし）
         td_lang1_mouse: tapdance_lang1_mouse {
             compatible = "zmk,behavior-tap-dance";
             #binding-cells = <0>;
             tapping-term-ms = <200>;
-            bindings = <&hm LSHFT LANG1>, <&to MOUSE>;
+            bindings = <&kp LANG1>, <&to MOUSE>;
         };
 
         // LH2(Win): タップ=LANG2(英数) / ホールド=LSHFT / ダブルタップ＋ホールド=SCW へ一時切替
@@ -161,46 +160,72 @@
             layers = <MAC>;
         };
 
-        // D+F → (
+        // ── 記号コンボ（Conductor と同じ組み合わせ） ──────────────────────────
+        // ベースと記号レイヤー（SYM）の両方で有効。受付時間はすべて 70ms にそろえる
+        // （2キーは小指・薬指でズレやすく、3キーは認識されにくいので同じ時間にする）
+
+        // S+D+F → (
         combo_lparen {
             bindings = <&kp LS(N9)>;
-            key-positions = <15 16>;     // D F
-            layers = <MAC WIN>;
+            key-positions = <14 15 16>;  // S D F
+            layers = <WIN MAC SYM>;
+            timeout-ms = <70>;
         };
 
-        // J+K → )
+        // J+K+L → )
         combo_rparen {
             bindings = <&kp LS(N0)>;
-            key-positions = <19 20>;     // J K
-            layers = <MAC WIN>;
+            key-positions = <19 20 21>;  // J K L
+            layers = <WIN MAC SYM>;
+            timeout-ms = <70>;
+        };
+
+        // D+F+G → [
+        combo_lbracket {
+            bindings = <&kp LBKT>;
+            key-positions = <15 16 17>;  // D F G
+            layers = <WIN MAC SYM>;
+            timeout-ms = <70>;
+        };
+
+        // H+J+K → ]
+        combo_rbracket {
+            bindings = <&kp RBKT>;
+            key-positions = <18 19 20>;  // H J K
+            layers = <WIN MAC SYM>;
+            timeout-ms = <70>;
         };
 
         // W+E+R → {
         combo_lbrace {
             bindings = <&kp LS(LBKT)>;
             key-positions = <2 3 4>;     // W E R
-            layers = <MAC WIN>;
+            layers = <WIN MAC SYM>;
+            timeout-ms = <70>;
         };
 
         // U+I+O → }
         combo_rbrace {
             bindings = <&kp LS(RBKT)>;
             key-positions = <7 8 9>;     // U I O
-            layers = <MAC WIN>;
+            layers = <WIN MAC SYM>;
+            timeout-ms = <70>;
         };
 
-        // C+V → [
-        combo_lbracket {
-            bindings = <&kp LBKT>;
-            key-positions = <27 28>;     // C V
-            layers = <MAC WIN>;
+        // A+S → `（外側の列の ` を内側でも打てるように）
+        combo_grave {
+            bindings = <&kp GRAVE>;
+            key-positions = <13 14>;     // A S
+            layers = <WIN MAC SYM>;
+            timeout-ms = <70>;
         };
 
-        // M+, → ]
-        combo_rbracket {
-            bindings = <&kp RBKT>;
-            key-positions = <33 34>;     // M ,
-            layers = <MAC WIN>;
+        // L+; → \（外側の列の \ を内側でも打てるように。Shift と一緒に押せば |）
+        combo_backslash {
+            bindings = <&kp BSLH>;
+            key-positions = <21 22>;     // L ;
+            layers = <WIN MAC SYM>;
+            timeout-ms = <70>;
         };
     };
 
@@ -210,6 +235,8 @@
         // ─────────────────────────────────────────────────────────────────────
         // Layer 0: WIN
         // ホームロウ: A=Ctrl S=Alt D=Gui F=Shift | J=Shift K=Gui L=Alt ;=Ctrl
+        // Z・/ も長押しで Shift（判定はホームロウと同じ 250ms・反対の手だけ）
+        // 最下段: Alt・Win の順（Conductor の Windows 用の並び）、RP1・RP2 で SYS
         // ─────────────────────────────────────────────────────────────────────
         mac_layer {
             display-name = "Win";
@@ -219,9 +246,9 @@
 //  ├─────────┼──────────────────┼──────────────┼──────────────┼───────────────────┼──────────┤                              ├──────────┼───────────────────┼─────────────────┼──────────────┼───────────────────┼──────────┤
     &kp LCTRL  &hm_l LCTRL A      &hm_l LALT S   &hm_l LGUI D   &hm_shift_l LSHFT F &kp G                                    &kp H      &hm_shift_r RSHFT J &hm_r RGUI K      &hm_r RALT L   &hm_r RCTRL SEMI    &kp SQT
 //  ├─────────┼──────────────────┼──────────────┼──────────────┼───────────────────┼──────────┼──────────╮  ╭──────────┼──────────┼───────────────────┼─────────────────┼──────────────┼───────────────────┼──────────┤
-    &kp LSHFT  &kp Z              &kp X          &kp C          &kp V               &kp B      &kp C_MUTE   &mkp MB3   &kp N      &kp M               &kp COMMA         &kp DOT        &kp FSLH            &kp FSLH
+    &kp LSHFT  &hm_l LSHFT Z      &kp X          &kp C          &kp V               &kp B      &kp C_MUTE   &mkp MB3   &kp N      &kp M               &kp COMMA         &kp DOT        &hm_r RSHFT FSLH    &kp FSLH
 //  ├─────────┼──────────────────┼──────────────┼──────────────┼───────────────────┼──────────╯              ╰──────────┼───────────────────┼─────────────────┼──────────────┼───────────────────┼──────────┤
-    &kp LCTRL  &kp LGUI           &kp LALT       &td_eisu_scw    &lt NAV SPACE      &lt SYM MINUS                            &kp ENTER  &hm LGUI TAB        &td_lang1_mouse   &kp LALT       &kp DOWN            &mo SYS
+    &kp LCTRL  &kp LALT           &kp LGUI       &td_eisu_scw    &lt NAV SPACE      &lt SYM MINUS                            &kp ENTER  &hm LGUI TAB        &td_lang1_mouse   &kp LALT       &mo SYS             &mo SYS
 //  ╰─────────┴──────────────────┴──────────────┴──────────────┴───────────────────┴──────────────────────────────────────────────────────┴─────────────────┴──────────────┴───────────────────┴──────────╯
             >;
             sensor-bindings = <&inc_dec_kp C_VOL_DN C_VOL_UP &inc_dec_kp PG_UP PG_DN>;
@@ -229,14 +256,15 @@
 
         // ─────────────────────────────────────────────────────────────────────
         // Layer 1: MAC（Mac 用）
+        // Z・/ も長押しで Shift、RH1 は タップ=Tab / 長押し=Cmd、RP1・RP2 で SYS
         // ─────────────────────────────────────────────────────────────────────
         win_layer {
             display-name = "Mac";
             bindings = <
     &kp TAB    &kp Q              &kp W          &kp E          &kp R               &kp T                                     &kp Y      &kp U               &kp I             &kp O          &kp P               &kp MINUS
     &kp LCTRL  &hm_l LCTRL A      &hm_l LALT S   &hm_l LGUI D   &hm_shift_l LSHFT F &kp G                                    &kp H      &hm_shift_r RSHFT J &hm_r RGUI K      &hm_r RALT L   &hm_r RCTRL SEMI    &kp SQT
-    &kp LSHFT  &kp Z              &kp X          &kp C          &kp V               &kp B      &kp C_MUTE   &mkp MB3   &kp N      &kp M               &kp COMMA         &kp DOT        &kp FSLH            &none
-    &none      &kp LALT           &kp LSHFT      &td_eisu_scm    &lt FN SPACE       &lt SYM MINUS                            &kp ENTER  &hm LALT TAB        &td_lang1_mouse   &kp LALT       &none               &mo SYS
+    &kp LSHFT  &hm_l LSHFT Z      &kp X          &kp C          &kp V               &kp B      &kp C_MUTE   &mkp MB3   &kp N      &kp M               &kp COMMA         &kp DOT        &hm_r RSHFT FSLH    &none
+    &none      &kp LALT           &kp LSHFT      &td_eisu_scm    &lt FN SPACE       &lt SYM MINUS                            &kp ENTER  &hm LGUI TAB        &td_lang1_mouse   &kp LALT       &mo SYS             &mo SYS
             >;
             sensor-bindings = <&inc_dec_kp C_VOL_DN C_VOL_UP &inc_dec_kp PG_UP PG_DN>;
         };
@@ -246,14 +274,16 @@
         // LH1 ホールドで起動
         // 左手: G=左クリック / B=右クリック（右手は Nape Pro のボールに置いたまま）
         //       Z/X/C/V = Ctrl+Z/X/C/V（元に戻す・切り取り・コピー・ペースト）
+        //       R=Shift、A=Ctrl、S=Alt（矢印と組み合わせて選択・単語移動）、最下段左端=Esc
+        // 右手: O/P=( )、;=' （Conductor の Space 長押しと同じ配置）
         // ─────────────────────────────────────────────────────────────────────
         nav_layer {
             display-name = "Nav";
             bindings = <
-    &trans     &none              &none          &kp ESC        &kp LALT            &kp TAB                                   &none      &none               &kp INS           &kp SLCK       &kp LS(MINUS)       &kp LS(EQUAL)
-    &trans     &none              &kp LALT       &kp DEL        &kp BSPC            &mkp LCLK                                 &kp LEFT   &kp DOWN            &kp UP            &kp RIGHT      &kp MINUS           &kp EQUAL
+    &trans     &none              &none          &kp ESC        &kp LSHFT           &kp TAB                                   &none      &none               &kp INS           &kp LPAR       &kp RPAR            &kp LS(EQUAL)
+    &trans     &kp LCTRL          &kp LALT       &kp DEL        &kp BSPC            &mkp LCLK                                 &kp LEFT   &kp DOWN            &kp UP            &kp RIGHT      &kp SQT             &kp EQUAL
     &trans     &kp LC(Z)          &kp LC(X)      &kp LC(C)      &kp LC(V)           &mkp RCLK  &trans       &mkp MB3   &kp HOME   &kp PG_DN           &kp PG_UP         &kp END        &none               &none
-    &none      &trans             &trans         &trans         &none               &trans                                    &trans     &trans              &trans            &none          &none               &none
+    &kp ESC    &trans             &trans         &trans         &none               &trans                                    &trans     &trans              &trans            &none          &none               &none
             >;
             sensor-bindings = <&inc_dec_kp C_VOL_DN C_VOL_UP &inc_dec_kp PG_UP PG_DN>;
         };
@@ -263,14 +293,16 @@
         // LH1 ホールドで起動（Mac モード時）
         // 左手: G=左クリック / B=右クリック（右手は Nape Pro のボールに置いたまま）
         //       Z/X/C/V = Cmd+Z/X/C/V（元に戻す・切り取り・コピー・ペースト）
+        //       R=Shift、A=Cmd、S=Alt（矢印と組み合わせて選択・行頭行末移動）、最下段左端=Esc
+        // 右手: O/P=( )、;=' （Conductor の Space 長押しと同じ配置）
         // ─────────────────────────────────────────────────────────────────────
         fn_layer {
             display-name = "Fn";
             bindings = <
-    &trans     &none              &none          &kp ESC        &kp LGUI            &kp TAB                                   &none      &none               &kp INS           &kp SLCK       &kp LS(MINUS)       &kp LS(EQUAL)
-    &trans     &kp F1             &kp LGUI       &kp DEL        &kp BSPC            &mkp LCLK                                 &kp LEFT   &kp DOWN            &kp UP            &kp RIGHT      &kp MINUS           &kp EQUAL
+    &trans     &none              &none          &kp ESC        &kp LSHFT           &kp TAB                                   &none      &none               &kp INS           &kp LPAR       &kp RPAR            &kp LS(EQUAL)
+    &trans     &kp LGUI           &kp LALT       &kp DEL        &kp BSPC            &mkp LCLK                                 &kp LEFT   &kp DOWN            &kp UP            &kp RIGHT      &kp SQT             &kp EQUAL
     &trans     &kp LG(Z)          &kp LG(X)      &kp LG(C)      &kp LG(V)           &mkp RCLK  &trans       &mkp MB3   &kp HOME   &kp PG_DN           &kp PG_UP         &kp END        &none               &none
-    &none      &none              &trans         &none          &none               &none                                     &trans     &trans              &trans            &none          &none               &none
+    &kp ESC    &none              &trans         &none          &none               &none                                     &trans     &trans              &trans            &none          &none               &none
             >;
             sensor-bindings = <&inc_dec_kp C_VOL_DN C_VOL_UP &inc_dec_kp PG_UP PG_DN>;
         };
@@ -278,21 +310,22 @@
         // ─────────────────────────────────────────────────────────────────────
         // Layer 4: SYM（記号・数字）
         // LH0 ホールドで起動
+        // O/P=- =（( ) はコンボと NAV/FN で打つ）、右親指 RH0/RH1 = . 0（Conductor と同じ）
         // ─────────────────────────────────────────────────────────────────────
         sym_layer {
             display-name = "Sym";
             bindings = <
-    &kp GRAVE  &kp LS(N1)         &kp LS(N2)     &kp LS(N3)     &kp LS(N4)          &kp LS(N5)                                &kp LS(N6) &kp LS(N7)          &kp LS(N8)        &kp LS(N9)     &kp LS(N0)          &kp LS(BSLH)
+    &kp GRAVE  &kp LS(N1)         &kp LS(N2)     &kp LS(N3)     &kp LS(N4)          &kp LS(N5)                                &kp LS(N6) &kp LS(N7)          &kp LS(N8)        &kp MINUS      &kp EQUAL           &kp LS(BSLH)
     &trans     &kp N1             &kp N2         &kp N3         &kp N4              &kp N5                                    &kp N6     &kp N7              &kp N8            &kp N9         &kp N0              &kp BSLH
-    &trans     &kp F1             &kp F2         &kp LS(F3)     &kp F4              &kp LS(F5) &trans       &mkp MB3   &kp F6     &kp F7              &kp F8            &kp DOT        &kp F10             &none
-    &none      &none              &trans         &none          &none               &none                                     &kp LALT   &trans              &trans            &kp F11        &kp F12             &none
+    &trans     &kp F1             &kp F2         &kp F3         &kp F4              &kp F5     &trans       &mkp MB3   &kp F6     &kp F7              &kp F8            &kp DOT        &kp F10             &none
+    &none      &none              &trans         &none          &none               &none                                     &kp DOT    &kp N0              &trans            &kp F11        &kp F12             &none
             >;
             sensor-bindings = <&inc_dec_kp C_VOL_DN C_VOL_UP &inc_dec_kp PG_UP PG_DN>;
         };
 
         // ─────────────────────────────────────────────────────────────────────
         // Layer 5: SYS（システム・Bluetooth）
-        // RP2（右外側サムキー）ホールドで起動
+        // RP1・RP2（右手最下段の外側2つ）ホールドで起動
         // ─────────────────────────────────────────────────────────────────────
         sys_layer {
             display-name = "Sys";
