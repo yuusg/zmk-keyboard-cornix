@@ -41,7 +41,7 @@ layers:
   - /
   - LCTRL
   - LALT
-  - LGUI
+  - LSHFT
   - '&td_eisu_scw'
   - {t: SPACE, h: Nav}
   - {t: '-', h: Sym}
@@ -90,7 +90,7 @@ layers:
   - .
   - {t: /, h: RSHFT}
   - ''
-  - ''
+  - LCTRL
   - LALT
   - LSHFT
   - '&td_eisu_scm'
@@ -128,7 +128,7 @@ layers:
   - ''''
   - '='
   - {t: ▽, type: trans}
-  - Ctl+Z
+  - LSHFT
   - Ctl+X
   - Ctl+C
   - Ctl+V
@@ -141,7 +141,7 @@ layers:
   - END
   - ''
   - ''
-  - ESC
+  - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
@@ -150,9 +150,9 @@ layers:
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
-  - ''
-  - ''
-  - ''
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
   Fn:
   - {t: ▽, type: trans}
   - ''
@@ -179,7 +179,7 @@ layers:
   - ''''
   - '='
   - {t: ▽, type: trans}
-  - Gui+Z
+  - LSHFT
   - Gui+X
   - Gui+C
   - Gui+V
@@ -192,18 +192,18 @@ layers:
   - END
   - ''
   - ''
-  - ESC
-  - ''
   - {t: ▽, type: trans}
-  - ''
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
   - {type: held}
-  - ''
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
-  - ''
-  - ''
-  - ''
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
   Sym:
   - '`'
   - Sft+1
@@ -243,10 +243,10 @@ layers:
   - .
   - F10
   - ''
-  - ''
-  - ''
   - {t: ▽, type: trans}
-  - ''
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
   - ''
   - {type: held}
   - .
