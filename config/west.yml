@@ -13,25 +13,28 @@ manifest:
     - name: janpfischer
       url-base: https://github.com/janpfischer
   projects:
+    # ZMK 公式の推奨(Pin your ZMK version)に従い、main の追従をやめて SHA で固定。
+    # いずれもビルド #21(2026-11-30)で使われていたコミット。
+    # 更新するときは SHA を書き換えてビルドし、動作を確かめてから使う。
+    # zmk: 2026-11-28 "docs: Improve the documentation of our test infrastructure (#3563)"
     - name: zmk
       remote: zmkfirmware
-      revision: main
-      clone-depth: 1
+      revision: 08a86e6690e06399334f8f52eca558ff12a09fbd
       import:
         file: app/west.yml
+    # zmk-helpers: 2026-09-10 "Bump the actions group across 1 directory with 3 updates (#112)"
     - name: zmk-helpers
       remote: urob
-      revision: main
-      clone-depth: 1
+      revision: 7bcba18fc8df27303eb92a435d33ea870cc51f98
     # hitsmaxft フォークの Kconfig 型なし定義バグ(Zephyr 4.1 非互換)を
     # 修正した自前フォークを使用。SHA 固定なので clone-depth は付けない。
     - name: zmk-rgbled-widget
       remote: yuusg
       revision: 53088d3939a5791ef0174fdfc87943e6c3c04036
+    # zmk-dongle-display: 2026-02-13 "fix: zmk changes (#35)"
     - name: zmk-dongle-display
       remote: englmaxi
-      revision: main
-      clone-depth: 1
+      revision: 2bb333f87136d33e94a49d86236ed9ec254a8060
     #- name: zmk-dongle-screen
     #  remote: janpfischer
     #  revision: main
